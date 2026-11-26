@@ -46,14 +46,14 @@ Signing costs little. Table~\ref{tab:cost} gives the latency per event of each a
 
 \input{tables/cost}
 
-An event takes about 0.3 ms in every arm, the engine's decision included, which all arms share. A verifiable centralised log adds 0.068 ms per event to a plain database row (W1), and the Ed25519 signature accounts for 0.017 ms of that. Anchoring falls on one event in a hundred: the anchor operation itself takes 0.080 ms, and its amortised cost (the mean of B+ $-$ B, $-$0.001 ms) cannot be told apart from zero. On macOS, \path{fsync} does not force the drive's write cache, for the append-only file or for SQLite, so both arms are treated alike.
+An event takes about 0.3 ms in every arm, the engine's decision included, which all arms share. A verifiable centralised log adds 0.068 ms per event to a plain database row (W1), and the Ed25519 signature accounts for 0.017 ms of that. Anchoring falls on one event in a hundred: the anchor operation itself takes 0.080 ms, and the paired difference B+ $-$ B (median 0.0069 ms, IQR $-$0.027 to 0.039 ms, mean $-$0.001 ms) lies within the noise of the measurement. On macOS, \path{fsync} does not force the drive's write cache, for the append-only file or for SQLite, so both arms are treated alike.
 
 The cost does not grow with the ledger (Figure~\ref{fig:growth}). Over 10,000 records, the median per block of 1,000 moves from 0.31 to 0.32 ms for B and from 0.27 to 0.26 ms for A, and every arm's ledger verifies at the end. The dissertation's prototype rewrote the whole ledger file on each event, so its latency grew with the ledger. Append-only persistence removed that growth.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/F4_latency_vs_ledger_size.pdf}
-\caption{Median latency per event against the number of records in the ledger, per arm, in blocks of 1,000 events (W1).}
+\caption{Median latency per event against the number of records in the ledger, per arm, in blocks of 1,000 events (W1). A: SQLite row. B0: hash chain. B: signed. B+: signed and anchored every 100 events. No arm's latency grows with the ledger up to 10,000 records.}
 \label{fig:growth}
 \end{figure}
 
@@ -61,7 +61,7 @@ Set against the event cadence of the two real cases, the cost is negligible. At 
 
 \subsection{Cost of ledger anchoring}
 
-The cost of the ledger lies in ordering. With one transaction in flight, the orderer cuts each block only when its BatchTimeout expires, so every anchoring transaction waits for it, whatever $N$. The latency to durable evidence is 2,028 ms with the 2 s timeout and 278 ms with 250 ms, about 28 ms above the timeout, and it barely moves up to $N=500$ (2,039 and 289 ms; Figure~\ref{fig:anchoring}b). At $N=1$ the network makes 0.49 records durable per second, which reproduces the dissertation's figure of about 0.5.
+The cost of the ledger lies in ordering. With one transaction in flight, the orderer cuts each block only when its BatchTimeout expires, so every anchoring transaction waits for it, whatever $N$. An anchoring transaction takes 2,028 ms from submission to commit with the 2 s timeout and 278 ms with 250 ms, about 28 ms above the timeout, and this barely moves up to $N=500$ (2,039 and 289 ms; Figure~\ref{fig:anchoring}b). Every record of a batch becomes durable when its anchor commits, so this is also each record's latency from the moment its batch is submitted. At $N=1$ the network makes 0.49 records durable per second, which reproduces the dissertation's figure of about 0.5.
 
 Throughput therefore grows in proportion to $N$ (Figure~\ref{fig:anchoring}a): from 0.49 to 245 records per second with 2 s, and from 3.6 to 1,730 with 250 ms. An anchor for 500 records is one transaction carrying one Merkle root, so the number of records no longer reaches the network. Backfilling the 1,750 events of the Steel\_Industry stream would take about an hour at $N=1$ with the default timeout, and about one second at $N=500$ with 250 ms.
 
@@ -70,7 +70,7 @@ The price of batching is the wait for a batch to fill. At the event rate of the 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/F5_anchoring_vs_batch_size.pdf}
-\caption{Anchoring on the Fabric network against records per anchor, $N$. (a) Durable-evidence throughput, with the event rate of the live MultiFlow run as a reference line. (b) Measured latency per record (median and IQR). (c) Expected time from emission to durable evidence at that rate: the measured latency plus the analytic wait to fill the batch. Points where serial anchoring is slower than the stream are omitted.}
+\caption{Anchoring on the Fabric network against records per anchor, $N$. (a) Durable-evidence throughput, with the event rate of the live MultiFlow run as a reference line. (b) Measured latency of each anchoring transaction, from submission to commit (median and IQR). (c) Expected time from emission to durable evidence at that rate: the measured anchor latency plus the analytic wait to fill the batch. Points where serial anchoring is slower than the stream are omitted.}
 \label{fig:anchoring}
 \end{figure*}
 
@@ -80,7 +80,7 @@ The endorsement policy held. An anchor endorsed by Org1 alone was refused at val
 
 \subsection{Auditability}
 
-Table~\ref{tab:audit} condenses the answers to the fourteen audit questions of Section~3 in four configurations. In C, the network is represented by a signed log anchored after every record, as the Fabric run provides, and Q12 is answered from the Fabric run itself. The full matrix, with what each configuration lacks, is in Supplementary Material S2.
+Table~\ref{tab:audit} condenses the answers to the fourteen audit questions (Q1--Q14, Table~\ref{tab:criteria}) in four configurations. Supplementary Material S2 lists the questions with their legal source, and gives the full matrix with what each configuration lacks. In C, the network is represented by a signed log anchored after every record, as the Fabric run provides, and Q12 is answered from the Fabric run itself.
 
 \input{tables/audit}
 

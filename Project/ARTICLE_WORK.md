@@ -758,3 +758,26 @@ manuscript, the licence and the version `article-v1.0`.
    `article`, publish.
 3. Zenodo archives the release and mints the DOI; it goes into
    `sections/10-declarations.tex` and `refs.bib` (key `artefacts`).
+
+## Co-authors' comments (2026-11-26)
+
+Comments from R. Sousa (two rounds, the second including a note from G.
+Palumbo), G. Palumbo (notes on the PDF of 2026-11-15) and D. Torres. Applied:
+Table 1 (Arts. 10(3), 12, 14, 19); Regulation (EU) 2026/1744 moved Art. 10(5)
+to a new Art. 4a; EDPB guidelines worded as paras. 48 and 52 state them; the
+scope of Art. 12 (operation after placing on the market; pre-market records
+under Arts. 10, 11 and 17(1)(k); the engine's Art. 12 link as a convention);
+two integration modes; per-record anchoring exposes records to the channel;
+three limits of on-chain governance (policy switch defeats T9b, AND policy on
+`RegisterIssuer`, no revocation) and the laboratory network's single
+organisation in both roles; HSM certification and the exact references of
+Implementing Regulation (EU) 2025/2531; B+ − B reported by median and IQR;
+metric bounds as the code applies them (precision, parity and drift score in
+[0, 1]; other metrics finite; the PSI capped at 1 as the drift score); the
+missing post-escalation event; Figures 2 and 3 (human approver, policy
+archive, anchoring client, artefacts on request); Figure 6(b) relabelled as
+anchor latency, submit to commit (regenerated; data unchanged); acronyms at
+first use; self-contained captions; an introduction to Section 8; the
+conclusion restructured by research question; article numbers without an act
+are AI Act articles (stated once), other acts named (eIDAS, PLD, GDPR). S2
+gains the legal source of each question; S1 follows the groups of Table 5.

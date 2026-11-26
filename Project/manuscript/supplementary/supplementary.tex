@@ -36,7 +36,7 @@
 \section{Evidence record, schema version 2}
 \label{sec:s1}
 
-Table~\ref{tab:s1} lists the fields of an evidence record of version 2, grouped as in Table 4 of the article. The JSON Schema (draft 2020-12) is in the repository at \path{Project/schemas/evidence_record_v2.schema.json}. All 1,960 version 2 records in the article's result files validate against it, and a test (\path{tests/test_evidence_schema_v2.py}) checks that it rejects records outside the model: a missing commitment, a rule outside the vocabulary, version 1, a field stamped by a ledger, a free-text policy identifier and a provision written as text.
+Table~\ref{tab:s1} lists the fields of an evidence record of version 2, grouped as in Table 5 of the article. The JSON Schema (draft 2020-12) is in the repository at \path{Project/schemas/evidence_record_v2.schema.json}. All 1,960 version 2 records in the article's result files validate against it, and a test (\path{tests/test_evidence_schema_v2.py}) checks that it rejects records outside the model: a missing commitment, a rule outside the vocabulary, version 1, a field stamped by a ledger, a free-text policy identifier and a provision written as text.
 
 The canonical body is every field except \path{record_hash}, \path{issuer_signature} and \path{chain_hash}, serialised with RFC 8785. Fields that a Fabric network stamps beside the record (\path{submitter_msp}, \path{submitter_id}) are not part of it. Every field is required; ``or null'' marks the fields that may hold null.
 
@@ -62,17 +62,17 @@ Group & Field & Type & Content \\
 \section{Audit questions: the full matrix}
 \label{sec:s2}
 
-Table~\ref{tab:s2} gives the answer to each of the fourteen audit questions in each configuration, which Table 10 of the article condenses. A holds arm A's SQLite table; B the signed ledger with the issuer's public key, the policy archive and the artefact store; C the same with an anchor after every record and the complete OSCAL export, with Q12 answered from the Fabric run; D the redacted OSCAL export only. Each cell reads \emph{answerable / verifiable by a third party}: Y yes, P partial, N no, -- not applicable. Table~\ref{tab:s2missing} names what is missing wherever a question is answered in part or not at all.
+Table~\ref{tab:s2} gives the fourteen audit questions, the provision each derives from, and the answer to each in each configuration, which Table 10 of the article condenses. A holds arm A's SQLite table; B the signed ledger with the issuer's public key, the policy archive and the artefact store; C the same with an anchor after every record and the complete OSCAL export, with Q12 answered from the Fabric run; D the redacted OSCAL export only. Each cell reads \emph{answerable / verifiable by a third party}: Y yes, P partial, N no, -- not applicable. Table~\ref{tab:s2missing} names what is missing wherever a question is answered in part or not at all.
 
 \begin{small}
-\begin{longtable}{@{}lP{8.2cm}cccc@{}}
+\begin{longtable}{@{}lP{6.4cm}P{2.6cm}cccc@{}}
 \caption[Answerable / verifiable, per question and configuration]{Answerable / verifiable, per question and configuration. Source: \path{experiments/article/wp5/answerability_20261119T215838Z_fabric_q12.json} (protocol \path{Project/protocols/wp5_answerability.md}).}\label{tab:s2}\\
 \toprule
-& Question & A & B & C & D \\
+& Question & Legal source & A & B & C & D \\
 \midrule
 \endfirsthead
 \toprule
-& Question & A & B & C & D \\
+& Question & Legal source & A & B & C & D \\
 \midrule
 \endhead
 \inputrows generated/s2_matrix.tex 
@@ -131,7 +131,7 @@ Point & Required content (abridged) & Coverage & What the artefact produces & Wh
 2(e) & Assessment of the human oversight measures (Art.~14) & Contributes & Signed approvals naming approver, artefact digest, run and decision, verified by the engine; deployment without a valid approval is rejected and recorded & The assessment of the measures, their effectiveness and the competence of the overseers \\
 2(f) & Pre-determined changes and the solutions for continued compliance & None & -- & The plan of changes; a history of policies is a different object \\
 2(g) & Validation and testing procedures and data; metrics, including potentially discriminatory impacts; test logs and reports dated and signed by the responsible persons & Supports in part & Validation records with precision and demographic parity difference, the decision, the rule and the time, signed by the engine; thresholds through the archived policy; metrics recomputed from the stored artefacts (10 of 10) & Procedures, data descriptions and reports signed by the responsible persons: the engine's signature authenticates the issuer, and signed approvals attribute only the deployment decision \\
-2(h) & Cybersecurity measures & Contributes & Tamper detection for the evidence records (Table 6 of the article) & Security of the whole system; the evidence is one attack surface \\
+2(h) & Cybersecurity measures & Contributes & Tamper detection for the evidence records (Table 8 of the article) & Security of the whole system; the evidence is one attack surface \\
 \midrule
 3 & Monitoring, functioning and control: capabilities and limits, accuracy for groups, foreseeable unintended outcomes, oversight measures, input specifications & Supports in part & Metrics per stage, a group metric among them; monitoring batches with the Population Stability Index and drift escalations; the input contract enforced and its violations recorded & The description of capabilities, limits and risks, the analysis by group and the input specifications \\
 4 & Appropriateness of the performance metrics & Contributes & The policy names the metrics and thresholds used & Their justification for the system's purpose and population \\

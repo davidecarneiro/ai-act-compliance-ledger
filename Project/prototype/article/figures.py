@@ -221,7 +221,7 @@ def figure_f5(wp7: Path, out: Path) -> Dict:
     left.set_yscale("log")
     left.set_ylabel("Durable records per second")
     left.set_title("(a) Throughput", loc="left")
-    mid.set_ylabel("Latency per record (ms)")
+    mid.set_ylabel("Anchor latency, submit to commit (ms)")
     mid.set_ylim(bottom=0)
     mid.set_title("(b) Anchor latency (median, IQR)", loc="left")
     right.set_yscale("log")

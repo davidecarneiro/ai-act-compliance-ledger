@@ -41,15 +41,25 @@ BOUNDARY_LABELS = [
     "payload key with a lone surrogate (v2)",
 ]
 
+# The groups of Table 5 of the article.
 GROUPS = [
-    ("Identity", ["evidence_id", "scenario_id", "event_type", "artifact_id", "artifact_type",
-                  "pipeline_stage", "timestamp", "run_id"]),
-    ("Content commitments", ["payload_hash", "artifact_hash", "off_chain_ref"]),
+    ("Identity", ["evidence_id", "run_id", "scenario_id", "event_type", "artifact_id", "artifact_type",
+                  "pipeline_stage", "timestamp"]),
+    ("Commitments on content", ["payload_hash", "artifact_hash", "off_chain_ref"]),
     ("Decision", ["decision", "reason", "rule_id", "metrics", "decision_inputs", "policy_id", "policy_hash"]),
-    ("Normative binding", ["supports_requirements"]),
-    ("Provenance", ["issuer_id", "issuer_pubkey_fingerprint", "sig_alg", "hash_alg", "schema_version"]),
-    ("Chain", ["parent_hash", "record_hash", "issuer_signature", "chain_hash"]),
+    ("Normative link", ["supports_requirements"]),
+    ("Provenance and cryptography", ["schema_version", "issuer_id", "issuer_pubkey_fingerprint", "sig_alg",
+                                     "hash_alg", "parent_hash", "record_hash", "issuer_signature", "chain_hash"]),
 ]
+
+# The legal source of each audit question, as fixed in the article plan before
+# WP5 was implemented (plan, section 4.5).
+QUESTION_SOURCES = {
+    "Q1": "Art. 12; Annex IV, 2(g)", "Q2": "Art. 14; Annex IV, 2(e)", "Q3": "Art. 15; Annex IV, 2(g) and 4",
+    "Q4": "Art. 10(2)(f)--(g)", "Q5": "Art. 10; Annex IV, 2(d)", "Q6": "Annex IV, 2(g) and 6",
+    "Q7": "Art. 12; Annex IV, 6", "Q8": "Art. 72; Annex IV, 9", "Q9": "Arts. 72 and 73",
+    "Q10": "Art. 12", "Q11": "Art. 12", "Q12": "Art. 12", "Q13": "Art. 78", "Q14": "Art. 78",
+}
 
 CODE = {"yes": "Y", "partial": "P", "no": "N", "n/a": "--"}
 
@@ -105,7 +115,7 @@ def s2_matrix(data: dict) -> tuple[str, str]:
             codes.append(f"{CODE[cell['answerable']]} / {CODE[cell['verifiable']]}")
             if cell.get("missing"):
                 missing.append(f"{q} & {c} & {tex('; '.join(cell['missing']))} \\\\")
-        rows.append(f"{q} & {tex(text)} & " + " & ".join(codes) + r" \\")
+        rows.append(f"{q} & {tex(text)} & {QUESTION_SOURCES[q]} & " + " & ".join(codes) + r" \\")
     return "\n".join(rows) + "\n", "\n".join(missing) + "\n"
 
 

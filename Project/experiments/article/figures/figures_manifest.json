@@ -23,7 +23,7 @@
     "/home/claude/ai-act-compliance-ledger/Project/experiments/article/figures/F5_anchoring_vs_batch_size.pdf",
     "/home/claude/ai-act-compliance-ledger/Project/experiments/article/figures/F5_anchoring_vs_batch_size.png"
    ],
-   "source": "../../experiments/article/wp7/summary_20261113T102316Z.json",
+   "source": "/home/claude/ai-act-compliance-ledger/Project/experiments/article/wp7/summary_20261113T102316Z.json",
    "source_sha256": "251d12797b20c782a81addcdbd82df94c33dfa0f96ab477971024a39f50fd73c",
    "validation": false,
    "stream_rate": {
@@ -51,7 +51,8 @@
       "500": 11.801927674385363
      }
     }
-   }
+   },
+   "note": "regenerated on 2026-11-26: panel (b) labelled as anchor latency, submit to commit"
   },
   {
    "figure": "F6",
